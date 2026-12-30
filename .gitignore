@@ -1,0 +1,10 @@
+# 게임 원본 파일과 영어 원문은 올리지 않습니다
+/backup/
+/build/
+/work/*
+!/work/ko.tsv
+!/work/keys.json
+!/work/names.json
+!/work/payload.bin
+!/work/AGENT.md
+__pycache__/

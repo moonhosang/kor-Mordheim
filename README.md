@@ -1,0 +1,76 @@
+# (kor) Mordheim: City of the Damned
+
+Mordheim: City of the Damned(모드하임: 저주받은 자들의 도시, Steam) 비공식 한국어 패치입니다. 메뉴, 튜토리얼, 전투 문구, 기술과 주문, 아이템, 병종 설명, 여섯 전투단의 캠페인 글, 여는 영상의 자막을 번역했습니다(고유 문장 5,079개와 이름 1,535개).
+
+**[패치 내려받기 (v1.0)](Mordheim_Korean_Patch_v1.0.zip)** (열린 화면에서 "Download raw file"을 누르세요)
+
+![한국어 제목 화면](images/title.jpg)
+![전투](images/battle.jpg)
+![은신처](images/hideout.jpg)
+![기술](images/skill.jpg)
+![여는 영상 자막](images/intro.jpg)
+
+## 설치
+1. 게임을 종료합니다.
+2. Steam 라이브러리에서 게임 우클릭 > 관리 > "로컬 파일 탐색"으로 게임 폴더를 열고, 그곳에 압축을 풉니다.
+3. `Mordheim_Korean_Patch.exe`를 실행하고 "한국어 패치 설치"를 누릅니다.
+
+   ![한국어 패치 설치 프로그램](images/installer.png)
+
+   "Windows의 PC 보호" 창이 뜨면 "추가 정보 > 실행"을 누릅니다. 서명이 없는 프로그램이라 나오는 경고입니다.
+4. Steam에서 게임을 실행하면 한국어로 나옵니다. 다른 언어로 나오면 게임 언어를 영어로 바꾸세요. 한국어는 영어 자리에 들어갑니다.
+
+## exe가 걱정된다면
+소스는 [`tools/Installer.cs`](tools/Installer.cs) 파일 하나이고, 배포한 exe가 그 소스에서 나왔는지 직접 확인할 수 있습니다.
+
+| 코드 | 하는 일 |
+|---|---|
+| `Find()` | 압축을 푼 위치와 Steam 라이브러리에서 게임 폴더를 찾음 (레지스트리는 Steam 설치 경로를 **읽기만** 함) |
+| `Install()` | 게임 파일 3개를 고침: 글과 글꼴(`resources.assets`), 화면용 글꼴(`scene_prefabs.assetbundle`), 이름 순서(`Assembly-CSharp.dll`) |
+| `Restore()` | 설치하기 전 상태로 되돌림 |
+
+- `Assembly-CSharp.dll`은 77바이트만 다릅니다. "Sword of Slaying"처럼 뒤에서 꾸미는 이름을 "학살의 검" 순서로 보여 주려고 고쳤습니다.
+- 파일마다 SHA-1을 확인하고, 하나라도 맞지 않으면 아무것도 바꾸지 않습니다. 되돌리는 데 필요한 내용은 게임 폴더의 `KoreanPatch_undo.bin`에 적어 둡니다.
+- 인터넷 접속, 레지스트리 쓰기, 시작 프로그램 등록, 관리자 권한 요구가 없습니다.
+- 게임 폴더에만 씁니다. 예외로, 명령줄(`/install`, `/restore`)로 실행해 실패하면 임시 폴더에 `mordheim_ko_error.txt`를 남깁니다.
+
+### 받은 파일 확인하기
+| 파일 | MD5 | SHA-256 |
+|---|---|---|
+| `Mordheim_Korean_Patch_v1.0.zip` | <!--zip:md5-->`87b1f51c8dce2a957d2c2374da8f93e7`<!--/--> | <!--zip:sha256-->`40558b6a942ca61368199e3f9cff8b21532451eab82044b4af4561d803cd3d2c`<!--/--> |
+| `Mordheim_Korean_Patch.exe` | <!--exe:md5-->`bb4035be26c55d7fbd2c445ad20c323f`<!--/--> | <!--exe:sha256-->`588bc768fc1205a8eb6bcedfd707c83f63af934c45b58a29432a0fa2a97ad22f`<!--/--> |
+| `work/payload.bin` | <!--payload:md5-->`bb61d7cfc33422ac1700faae2eedbde3`<!--/--> | <!--payload:sha256-->`1fc061d5bafd4fe94dc8f1695a9d694ba2e17972e85bb66f7a27fb70a43c4b67`<!--/--> |
+
+### 직접 컴파일해서 비교하기
+저장소를 내려받아 `compile.bat`을 실행하면 Windows에 들어 있는 C# 컴파일러로 `build\Mordheim_Korean_Patch.exe`를 만들고 해시를 보여 줍니다. 빌드 시각과 모듈 ID를 고정하므로 같은 컴파일러라면 값이 같습니다. 컴파일러 버전이 다르면 값은 다를 수 있지만 기능은 같습니다.
+
+## 제거
+설치기에서 "원본으로 복원"을 누릅니다. 세이브 파일은 건드리지 않습니다.
+
+## 알아두기
+- 2026년 12월 현재 Steam판(v1.4.4.4)에서 만들었습니다. 파일이 다른 버전에는 설치되지 않습니다.
+- 설치하면 게임 용량이 약 25MB 늘어납니다(되돌리기 기록 포함).
+- 설치, 재설치, 복원은 파일 단위로 검증했습니다. 게임에서는 제목 화면, 여는 영상, 설정, 전투단 선택, 은신처, 전사 관리, 소지품, 기술, 튜토리얼 전투의 첫 부분까지 확인했습니다. **상점과 밀수꾼의 소굴, 캠페인 임무, 멀티플레이는 아직 직접 확인하지 못했습니다.** 잘리거나 어색한 글자는 Issues에 스크린샷으로 알려 주세요.
+- 전사 이름과 그림 속 글자(지도의 지명 등), 음성은 영어 그대로입니다.
+- 이름처럼 변하는 말 뒤의 조사는 "은(는)", "을(를)"로 나올 수 있습니다.
+- 번역은 Claude로 했으며 사람이 전체를 감수하지는 않았습니다.
+
+## 저장소 구성
+- `GLOSSARY.md`: 용어집, 전투단별 말투, 번역 지침
+- `work/`: 번역문(`ko.tsv`), 이름표(`names.json`), 문장 열쇠 이름(`keys.json`), 작업자 지시(`AGENT.md`), 설치기에 넣는 데이터(`payload.bin`). 영어 원문은 올리지 않습니다.
+- `tools/`: 추출, 빌드, 검수 도구와 설치기 소스
+- `compile.bat`: exe를 직접 컴파일
+- [`PROMPTS.md`](PROMPTS.md): 만든 방법과 다시 만드는 방법
+
+## 글꼴과 권리
+제목은 Noto Serif KR, 본문은 Noto Sans KR입니다([SIL Open Font License 1.1](NOTO_LICENSE.txt)). 굵기는 게임의 영문 글꼴에 맞췄습니다. 영문 글자는 사용자의 게임 파일에 있는 것을 그대로 쓰며 이 패치에 들어 있지 않습니다. 게임 원본 파일도 들어 있지 않으므로 정품 게임이 필요합니다. Mordheim과 Warhammer는 소유자의 상표이며 이 패치와 관련이 없습니다.
+
+## 한국어 패치 목록
+- [Field of Glory II (필드 오브 글로리 2)](https://github.com/moonhosang/kor-Field-of-Glory-2)
+- [Field of Glory II: Medieval (필드 오브 글로리 2: 미디블)](https://github.com/moonhosang/kor-Field-of-Glory-2-Medieval)
+- [Sengoku Jidai (전국시대 - 필드 오브 글로리)](https://github.com/moonhosang/kor-Sengoku-Jidai)
+- [Sonic Adventure DX (소닉 어드벤처 DX)](https://github.com/moonhosang/kor-Sonic-Adventure-DX)
+- [Super Mega Baseball 4 (슈퍼 메가 베이스볼 4)](https://github.com/moonhosang/kor-Super-Mega-Baseball-4)
+- [Wizardry 8 (위저드리 8)](https://github.com/moonhosang/kor-Wizardry-8)
+- [Stranger of Sword City (스트레인저 오브 소드 시티)](https://github.com/moonhosang/kor-Stranger-of-Sword-City)
+- [Mordheim: City of the Damned (모드하임: 저주받은 자들의 도시)](https://github.com/moonhosang/kor-Mordheim)
